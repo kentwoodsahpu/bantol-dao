@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BantolDAO v3</title>
+<meta name="claude:search" content="Third design of the BantolDAO crypto community website. All black with white type, the community's own banner as the hero, a flashlight that lights up a hidden grid as the pointer moves, glowing cards for seven topics from DeFi to AI agents, and a filterable research library for AI, NFT and DeFi.">
+<meta name="description" content="BantolDAO: underground community powered by trust. DeFi, airdrops, perpetual DEXs, trading, NFTs, AI and AI agents.">
+<meta property="og:title" content="BantolDAO">
+<meta property="og:description" content="Underground community powered by trust.">
+<meta property="og:image" content="https://bantol.it.com/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0a0a0a;--card2:#111;--line:#1f1f1f;--line2:#2e2e2e;--ink:#fff;--sub:#a3a3a3;--dim:#737373;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:21px;letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:62ch}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;color:var(--dim)}
+.band{padding-block:clamp(80px,11vw,150px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(36px,4vw,56px)}
+.head p{color:var(--sub);margin:0;max-width:42ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 24px;font:500 16px/1 Geist,sans-serif;text-decoration:none;border-radius:999px;background:var(--ink);color:#000;border:1px solid var(--ink);transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -10px rgba(255,255,255,.45)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.btn[aria-disabled=true]{cursor:not-allowed;opacity:.6;transform:none;box-shadow:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+nav{position:fixed;inset:0 0 auto;z-index:10;background:rgba(0,0,0,.7);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;letter-spacing:-.02em;font-size:17px}
+.logo img{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2)}
+nav ul{display:flex;align-items:center;gap:4px 28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--sub);font-size:15px;padding:10px 0;display:inline-block;transition:color .15s}
+nav ul a:hover{color:var(--ink)}
+nav ul .btn{min-height:38px;padding:8px 16px;font-size:14px;color:#000}
+nav ul .btn:hover{color:#000}
+@media(max-width:720px){nav ul li:not(:last-child){display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:calc(64px + clamp(48px,8vw,110px));padding-bottom:clamp(64px,9vw,120px);text-align:center;isolation:isolate}
+.grid-bg,.glow{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.grid-bg{background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(260px circle at var(--mx,50%) var(--my,40%),#000 0,transparent 100%);mask:radial-gradient(260px circle at var(--mx,50%) var(--my,40%),#000 0,transparent 100%)}
+.glow{background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.07),transparent 70%)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line2);border-radius:999px;background:rgba(10,10,10,.8);font-size:14px;color:var(--sub);text-decoration:none}
+.pill img{width:24px;height:24px;border-radius:50%}
+.banner{margin:clamp(28px,4vw,44px) auto 0;max-width:1100px;overflow:hidden}
+.banner img{width:100%;aspect-ratio:1500/250;object-fit:cover;object-position:center;user-select:none}
+@media(max-width:700px){.banner img{width:150%;max-width:none;margin-left:-25%}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);color:var(--sub);margin:clamp(20px,3vw,32px) auto 0;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .cta{justify-content:center}
+.up{opacity:0;transform:translateY(18px);filter:blur(6px);animation:up 1s var(--ease) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;width:max-content;animation:run 40s linear infinite}
+.track span{display:inline-flex;align-items:center;gap:28px;padding:20px 14px;font-size:clamp(18px,2vw,22px);font-weight:500;letter-spacing:-.01em;white-space:nowrap;color:var(--sub)}
+.track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--dim)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about .big{font-size:clamp(22px,2.4vw,30px);line-height:1.4;letter-spacing:-.015em;margin:0;max-width:30ch;color:var(--sub)}
+.about .big b{color:var(--ink);font-weight:500}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
+.vals div{border-top:1px solid var(--line2);padding-top:20px}
+.vals h3{font-size:18px;margin-bottom:8px}
+.vals p{color:var(--sub);margin:0;font-size:16px}
+@media(max-width:860px){.about .wrap,.vals{grid-template-columns:minmax(0,1fr)}}
+
+/* cards with pointer glow */
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{position:relative;grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden;transition:border-color .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--cx,50%) var(--cy,50%),rgba(255,255,255,.09),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--line2)}
+.card:hover::before{opacity:1}
+.card.wide{grid-column:span 3}
+.card h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
+.card p{color:var(--sub);margin:0;font-size:16px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.wide{grid-column:span 1}.card.last{grid-column:1/-1}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
+
+/* discord */
+.disc{background:linear-gradient(#000,#070707)}
+.chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.chan{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.chan h3{font-size:17px;margin-bottom:12px}
+.chan ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chan li{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;color:var(--sub)}
+.chan li::before{content:"# ";color:var(--dim)}
+@media(max-width:1000px){.chans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.chans{grid-template-columns:minmax(0,1fr)}}
+
+/* research */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--card)}
+.tabs button{min-height:40px;padding:8px 18px;font:500 15px Geist,sans-serif;color:var(--sub);background:transparent;border:0;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#000}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;min-height:280px}
+.col header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.col h3{font-size:30px;letter-spacing:-.03em}
+.col > p{color:var(--sub);margin:0;font-size:16px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.col li a{display:block;text-decoration:none;padding:14px 16px;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,background .2s}
+.col li a:hover{border-color:var(--line2);background:var(--card2)}
+.col li b{display:block;font-weight:500}
+.col li small{display:block;color:var(--sub);font-size:14px}
+.empty{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px dashed var(--line2);border-radius:12px;color:var(--sub);font-size:15px}
+.empty::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.note{margin-top:24px;color:var(--dim);font-size:14px}
+
+/* join */
+.join{position:relative;overflow:hidden;text-align:center;isolation:isolate;border-top:1px solid var(--line)}
+.join::before{content:"";position:absolute;left:50%;top:0;width:min(900px,120%);aspect-ratio:2/1;transform:translate(-50%,-55%);background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);z-index:-1}
+.join img{width:96px;height:96px;border-radius:50%;margin:0 auto 28px;border:1px solid var(--line2)}
+.join h2{font-size:clamp(38px,5.6vw,72px)}
+.join p{color:var(--sub);margin:18px auto 0;max-width:46ch}
+.join .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer p{margin:0}
+footer a{text-decoration:none;color:var(--sub)}
+footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{animation:none;opacity:1;transform:none;filter:none}.track,.empty::before{animation:none}.btn,.card{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top"><img src="logo.jpg" alt="" width="30" height="30">BantolDAO</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a class="btn" href="#join">Join</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <a class="pill up xlink" href="https://x.com/bantoldao_" target="_blank" rel="noopener"><img src="logo.jpg" alt="" width="24" height="24">Home of the Brontols (Brother Bantol)</a>
+  <h1 class="sr">Underground community powered by trust</h1>
+  <div class="banner up d1"><img src="banner.jpg" alt="Underground community powered by trust" width="1500" height="500"></div>
+  <p class="lead up d2">BantolDAO is a crypto community that digs into DeFi, airdrops, perps, trading, NFTs and AI together, and only moves on what the crew has checked.</p>
+  <div class="cta up d3">
+    <a class="btn discord" href="#join">Join the Discord</a>
+    <a class="btn ghost xlink" href="https://x.com/bantoldao_" target="_blank" rel="noopener">Follow on X</a>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <h2>Why we exist</h2>
+    <div>
+      <p class="big"><b>Crypto moves fast and most of it is noise.</b> BantolDAO is where we filter it together, share what we find, and look out for each other.</p>
+      <div class="vals">
+        <div><h3>Trust</h3><p>Members check each other's work before anyone backs a project.</p></div>
+        <div><h3>Privacy</h3><p>Your keys stay yours. We will never ask for a seed phrase or private key.</p></div>
+        <div><h3>Learn in public</h3><p>Research and notes are shared openly inside the community.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="topics" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we dig into</h2>
+      <p>Seven tracks the community follows, discusses and researches every day.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Research</h2>
+        <p style="margin-top:14px">Community write-ups, sorted into three tracks.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter research by category">
+        <button type="button" id="tab-all" data-k="all" aria-pressed="true">All</button>
+        <button type="button" id="tab-ai" data-k="AI" aria-pressed="false">AI</button>
+        <button type="button" id="tab-nft" data-k="NFT" aria-pressed="false">NFT</button>
+        <button type="button" id="tab-defi" data-k="DeFi" aria-pressed="false">DeFi</button>
+      </div>
+    </div>
+    <div class="cols" id="cols"></div>
+    <p class="note">Everything here is for learning, not financial advice. Always do your own research before making a decision.</p>
+  </div>
+</section>
+
+<section class="join band" id="join">
+  <div class="wrap">
+    <img src="logo.jpg" alt="" width="96" height="96">
+    <h2>Become a Brontol</h2>
+    <p>Join the Discord for the discussions, giveaways and research. Follow us on X for the latest announcements.</p>
+    <div class="cta">
+      <a class="btn discord" href="#join">Join the Discord</a>
+      <a class="btn ghost xlink" href="https://x.com/bantoldao_" target="_blank" rel="noopener">Follow on X</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo.jpg" alt="" width="30" height="30">BantolDAO</a>
+    <p>&copy; <span id="yr"></span> BantolDAO. Underground community powered by trust.</p>
+    <p><a class="xlink" href="https://x.com/bantoldao_" target="_blank" rel="noopener">X @bantoldao_</a></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+{
+  const cfg = window.BANTOL || {};
+  const data = Array.isArray(window.RESEARCH) ? window.RESEARCH : [];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (cfg.x) document.querySelectorAll('.xlink').forEach(a => a.href = cfg.x);
+  document.querySelectorAll('.discord').forEach(a => {
+    if (cfg.discord) { a.href = cfg.discord; a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.textContent = 'Discord invite coming soon'; a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); }
+  });
+
+  // Flashlight in the hero
+  const hero = document.getElementById('top');
+  if (!calm) hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  const topics = [
+    ['DeFi', 'Protocols, yield and the risks that come with them.'],
+    ['Airdrop', 'Spotting campaigns early and working through them together.'],
+    ['Perpetual DEX', 'On-chain perps, funding rates and how leverage can bite.'],
+    ['Trading', 'Setups and ideas shared and picked apart by the crew.'],
+    ['NFT', 'Mints, collections and the culture around them.'],
+    ['AI', 'AI tools that make crypto research faster.'],
+    ['AI Agent', 'Autonomous agents, on-chain and off, and what they can do.']
+  ];
+
+  const strip = [...topics, ...topics].map(([t]) => `<span>${esc(t)}</span>`).join('');
+  document.getElementById('track').innerHTML = strip + strip;
+
+  // Topic cards: 3 + 2 wide + 2 wide on desktop
+  const cls = ['', '', '', 'wide', 'wide', 'wide', 'wide last'];
+  const cards = document.getElementById('cards');
+  cards.innerHTML = topics.map(([t, d], i) => `<article class="card ${cls[i]}"><span class="mono">${esc(t.toLowerCase().replace(/ /g, '-'))}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></article>`).join('');
+  cards.addEventListener('pointermove', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+  });
+
+  // Research
+  const cats = [
+    { k: 'AI', d: 'AI tools, agents and how to put them to work on crypto research.' },
+    { k: 'NFT', d: 'Collections, mints and the NFT culture the community follows.' },
+    { k: 'DeFi', d: 'Protocols, yield and the risks of on-chain finance.' }
+  ];
+  const fmt = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+  const draw = k => {
+    document.getElementById('cols').innerHTML = cats.filter(c => k === 'all' || c.k === k).map(c => {
+      const items = data.filter(r => r.category === c.k).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const list = items.length
+        ? `<ul>${items.map(r => `<li><a href="${esc(r.link || '#research')}"><b>${esc(r.title)}</b><small>${esc([fmt(r.date), r.author].filter(Boolean).join(' · '))}</small>${r.summary ? `<small>${esc(r.summary)}</small>` : ''}</a></li>`).join('')}</ul>`
+        : `<p class="empty">First ${esc(c.k)} write-up coming soon</p>`;
+      return `<article class="col"><header><h3>${esc(c.k)}</h3><span class="mono">${items.length} ${items.length === 1 ? 'post' : 'posts'}</span></header><p>${esc(c.d)}</p>${list}</article>`;
+    }).join('');
+  };
+  const tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    draw(b.dataset.k);
+  }));
+  draw('all');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
